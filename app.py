@@ -1175,6 +1175,9 @@ with tab5:
             st.caption(
                 "Add `BAND_API_KEY=...` in `.env` (or paste above) from `https://app.band.ai/settings/api-keys` or `https://app.band.ai/agents`."
             )
+        st.caption(
+            "🤖 **Remote Agent Listener:** Run `python band_agent_worker.py` in a second terminal so `@SolveOS` automatically replies inside Band.ai rooms."
+        )
 
     b_left, b_right = st.columns([1.15, 1.0], gap="large")
 

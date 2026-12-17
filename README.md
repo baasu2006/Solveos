@@ -70,6 +70,7 @@ flowchart LR
 ```text
 SOLVEOS/
 ├── app.py                 # Streamlit UI (5 tabs, GitHub import, ATS UI, Band.ai Hub, Web Audio timer)
+├── band_agent_worker.py   # Local Band.ai WebSocket worker for autonomous @SolveOS replies
 ├── band_client.py         # Band.ai (app.band.ai) REST integration client
 ├── memory_engine.py       # Hindsight SDK wrapper, local fallback, GitHub sync, .ics export
 ├── resume_generator.py    # Master CV, JD ATS Matcher, Tailored Resume & native PDF export
@@ -124,3 +125,9 @@ OPENAI_MODEL=gpt-4o-mini
 streamlit run app.py
 ```
 Open the local URL displayed in your terminal (typically `http://localhost:8501`).
+
+### 5. Run the Local Band.ai Remote Agent Worker (Optional)
+To make `@SolveOS` reply automatically to messages inside your Band.ai rooms over WebSockets:
+```bash
+python band_agent_worker.py
+```
