@@ -1,0 +1,188 @@
+{
+  "profile": {
+    "name": "Aarav Sharma",
+    "degree": "B.Tech in Computer Science & Engineering (AI & ML)",
+    "college": "National Institute of Technology, Bengaluru",
+    "graduation_year": "2027",
+    "gpa": "8.92 / 10.0",
+    "email": "aarav.sharma@nitb.edu.in",
+    "github": "https://github.com/aaravsharma-dev",
+    "linkedin": "https://linkedin.com/in/aaravsharma-cse",
+    "skills": [
+      "Python",
+      "PyTorch",
+      "FastAPI",
+      "React",
+      "SQL",
+      "Docker",
+      "LangChain",
+      "Data Structures & Algorithms"
+    ],
+    "target_roles": [
+      "Software Engineer Intern",
+      "AI/ML Engineer Intern",
+      "Backend Developer"
+    ],
+    "projects_summary": "1. CampusPulse AI: Built a RAG-based campus Q&A assistant using FastAPI, FAISS, and Gemini serving 400+ students.\n2. FinTrack ML: Designed a real-time UPI fraud anomaly detection pipeline with Scikit-learn and Streamlit achieving 94.2% F1.\n3. OpenNotes Hub: Developed a collaborative Markdown & LaTeX study portal with React and PostgreSQL."
+  },
+  "exams": [
+    {
+      "id": "exam_1",
+      "subject": "CS301: Machine Learning Mid-Sem Exam",
+      "due_date": "2026-12-21",
+      "priority": "High",
+      "notes": "Focus on SVM, Bias-Variance tradeoff, and Neural Backpropagation.",
+      "completed": false
+    },
+    {
+      "id": "exam_2",
+      "subject": "CS304: Operating Systems Lab Viva",
+      "due_date": "2026-12-26",
+      "priority": "Medium",
+      "notes": "Revise CPU scheduling, semaphores, and virtual memory paging.",
+      "completed": false
+    },
+    {
+      "id": "exam_3",
+      "subject": "CS308: Database Systems Project Submission",
+      "due_date": "2027-01-01",
+      "priority": "Medium",
+      "notes": "Complete B+ Tree indexing benchmark and ER normalization report.",
+      "completed": false
+    }
+  ],
+  "hackathons": [
+    {
+      "id": "hack_1",
+      "name": "Hack With Hyderabad 4.0",
+      "theme": "AI Agents & Student Productivity (Microsoft Hyderabad)",
+      "deadline": "2026-12-19 03:00",
+      "status": "Interested",
+      "notes": "Building ScholarOS with persistent memory, sleep-aware planner & JD-matched ATS resume builder."
+    },
+    {
+      "id": "hack_2",
+      "name": "Smart India Hackathon (SIH) Internal Round",
+      "theme": "EdTech & Smart Campus Automation",
+      "deadline": "2026-12-24 07:00",
+      "status": "Registered",
+      "notes": "Team of 4; preparing architecture deck and FastAPI prototype."
+    },
+    {
+      "id": "hack_3",
+      "name": "FinTech Open Innovation Sprint",
+      "theme": "Fraud Detection & Explainable AI",
+      "deadline": "2026-12-05 19:00",
+      "status": "Submitted",
+      "notes": "Top 10 Finalist out of 180 teams; shipped FinTrack ML fraud detector."
+    }
+  ],
+  "courses": [
+    {
+      "id": "course_1",
+      "platform": "Coursera",
+      "name": "Supervised Machine Learning: Regression and Classification",
+      "total_modules": 6,
+      "completed_modules": 6,
+      "completed": true,
+      "verification_link": "https://coursera.org/verify/ML-9942A",
+      "skills_learned": [
+        "Linear Regression",
+        "Logistic Regression",
+        "Scikit-learn",
+        "Gradient Descent"
+      ]
+    },
+    {
+      "id": "course_2",
+      "platform": "AWS Skill Builder",
+      "name": "AWS Cloud Practitioner Essentials",
+      "total_modules": 8,
+      "completed_modules": 8,
+      "completed": true,
+      "verification_link": "https://aws.amazon.com/verification/AWS-CP-4812",
+      "skills_learned": [
+        "AWS EC2",
+        "Amazon S3",
+        "IAM Security",
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "id": "course_3",
+      "platform": "NPTEL",
+      "name": "Deep Learning for Computer Vision",
+      "total_modules": 12,
+      "completed_modules": 9,
+      "completed": false,
+      "verification_link": "https://nptel.ac.in/noc/E-Cert/DL2026",
+      "skills_learned": [
+        "CNNs",
+        "PyTorch",
+        "Object Detection",
+        "Vision Transformers"
+      ]
+    },
+    {
+      "id": "course_4",
+      "platform": "Infosys Springboard",
+      "name": "System Design & Microservices with FastAPI",
+      "total_modules": 10,
+      "completed_modules": 4,
+      "completed": false,
+      "verification_link": "https://infyspringboard.onwingspan.com/cert/SD-2026",
+      "skills_learned": [
+        "System Design",
+        "FastAPI",
+        "Redis Caching",
+        "Microservices"
+      ]
+    }
+  ],
+  "sleep_preferences": {
+    "target_sleep_hours": 7.5,
+    "preferred_bedtime": "23:00",
+    "college_window": "09:00 - 16:00",
+    "daily_focus_goal": "Complete NPTEL Deep Learning Module 10 & finalize Hack With Hyderabad 4.0 demo"
+  },
+  "memory_log": [
+    {
+      "timestamp": "2026-12-17 18:45:00",
+      "category": "profile",
+      "content": "Student Profile: Aarav Sharma, pursuing B.Tech in Computer Science & Engineering (AI & ML) at National Institute of Technology, Bengaluru (Class of 2027, GPA 8.92 / 10.0). Core skills: Python, PyTorch, FastAPI, React, SQL, Docker, LangChain, Data Structures & Algorithms. Target roles: Software Engineer Intern, AI/ML Engineer Intern, Backend Developer.",
+      "synced_to_cloud": false
+    },
+    {
+      "timestamp": "2026-12-17 18:46:00",
+      "category": "projects",
+      "content": "Key Academic & Personal Projects by Aarav Sharma:\n1. CampusPulse AI: Built a RAG-based campus Q&A assistant using FastAPI, FAISS, and Gemini serving 400+ students.\n2. FinTrack ML: Designed a real-time UPI fraud anomaly detection pipeline with Scikit-learn and Streamlit achieving 94.2% F1.\n3. OpenNotes Hub: Developed a collaborative Markdown & LaTeX study portal with React and PostgreSQL.",
+      "synced_to_cloud": false
+    },
+    {
+      "timestamp": "2026-12-17 18:47:00",
+      "category": "course_completed",
+      "content": "Verified Certification: Completed 'Supervised Machine Learning: Regression and Classification' on Coursera (https://coursera.org/verify/ML-9942A). Verified skills: Linear Regression, Logistic Regression, Scikit-learn, Gradient Descent.",
+      "synced_to_cloud": false
+    },
+    {
+      "timestamp": "2026-12-17 18:48:00",
+      "category": "course_completed",
+      "content": "Verified Certification: Completed 'AWS Cloud Practitioner Essentials' on AWS Skill Builder (https://aws.amazon.com/verification/AWS-CP-4812). Verified skills: AWS EC2, Amazon S3, IAM Security, Cloud Architecture.",
+      "synced_to_cloud": false
+    },
+    {
+      "timestamp": "2026-12-17 18:49:00",
+      "category": "hackathon",
+      "content": "Hackathon Achievement: Submitted to 'FinTech Open Innovation Sprint' (Theme: Fraud Detection & Explainable AI). Outcome: Top 10 Finalist out of 180 teams; shipped FinTrack ML fraud detector.",
+      "synced_to_cloud": false
+    },
+    {
+      "timestamp": "2026-12-17 18:50:00",
+      "category": "study_habit",
+      "content": "Study & Sleep Habit: Student performs best during 50-minute deep work blocks in the evening (18:30-21:30) and requires at least 7.5 hours of protected sleep starting at 23:00 before morning exams.",
+      "synced_to_cloud": false
+    }
+  ],
+  "cloud_seeded": false,
+  "last_schedule": null
+}
