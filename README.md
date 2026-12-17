@@ -21,8 +21,10 @@ Engineering students juggle college exams, upskilling courses, hackathons, and p
 
 ```mermaid
 flowchart LR
-    UI["Streamlit UI (4 Tabs + Live Memory Sidebar)"] --> Engine["ScholarMemoryEngine"]
+    UI["Streamlit UI (5 Tabs + Live Memory Sidebar)"] --> Engine["ScholarMemoryEngine"]
     UI --> Resume["Resume & ATS Engine"]
+    UI --> Band["BandAIClient (app.band.ai)"]
+    Band -->|"REST: /api/v1/agent & /me"| BandCloud["Band.ai Collaboration Rooms"]
     Engine -->|"retain / recall / reflect"| Hindsight["Hindsight Cloud API"]
     Engine -->|"Resilient Fallback"| LocalJSON["student_data.json"]
     Engine -->|"Repo Auto-Import"| GitHub["GitHub REST API"]
@@ -54,8 +56,12 @@ flowchart LR
    - **JD ATS Keyword Match & Skill Gap Closure:** Paste any Job Description to see match %, matched/missing keywords, and recommended incomplete courses to close gaps.
    - **1-Click Native `.pdf` Download**, `.md` download, and Print-ready `.html` preview.
 
-5. **Live Hindsight Memory Sidebar (Always Visible)**
-   - Shows live connection status (Hindsight Cloud vs. Local JSON Fallback), Memory Insights (`reflect()`), interactive `recall()` fact inspection, and a recent `retain()` audit log.
+5. **Band.ai Agent Hub (`Tab 5`)**
+   - Connects to **[Band.ai](https://app.band.ai/dashboard)** (`BAND_API_KEY`) using either an Agent API key (`/api/v1/agent/*`) or User API key (`/api/v1/me/*`).
+   - Browse Band.ai rooms, fetch room discussions into Hindsight Memory (`retain()`), and broadcast ScholarOS sleep-aware schedules or urgent hackathon alerts directly to collaborator rooms.
+
+6. **Live Hindsight Memory Sidebar (Always Visible)**
+   - Shows live connection status (Hindsight Cloud vs. Local JSON Fallback, plus Band.ai bridge status), Memory Insights (`reflect()`), interactive `recall()` fact inspection, and a recent `retain()` audit log.
 
 ---
 
@@ -63,7 +69,8 @@ flowchart LR
 
 ```text
 SOLVEOS/
-├── app.py                 # Streamlit UI (4 tabs, GitHub import, ATS UI, Web Audio timer)
+├── app.py                 # Streamlit UI (5 tabs, GitHub import, ATS UI, Band.ai Hub, Web Audio timer)
+├── band_client.py         # Band.ai (app.band.ai) REST integration client
 ├── memory_engine.py       # Hindsight SDK wrapper, local fallback, GitHub sync, .ics export
 ├── resume_generator.py    # Master CV, JD ATS Matcher, Tailored Resume & native PDF export
 ├── requirements.txt       # Python dependencies

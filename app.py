@@ -12,6 +12,7 @@ from datetime import datetime, time
 import streamlit as st
 import streamlit.components.v1 as components
 
+from band_client import BandAIClient
 from memory_engine import ScholarMemoryEngine, get_last_llm_error
 from resume_generator import (
     analyze_jd_fit,
@@ -132,6 +133,19 @@ if "sidebar_recall" not in st.session_state:
 if "generated_resume" not in st.session_state:
     st.session_state.generated_resume = None
 
+if "band_api_key_override" not in st.session_state:
+    st.session_state.band_api_key_override = ""
+
+if "band_chats" not in st.session_state:
+    st.session_state.band_chats = []
+
+if "band_messages" not in st.session_state:
+    st.session_state.band_messages = []
+
+band_client = BandAIClient(
+    api_key=st.session_state.band_api_key_override or None,
+)
+
 
 def _refresh_sidebar_memory(recall_query: str = "student skills courses hackathons exams study habits") -> None:
     st.session_state.sidebar_reflect = engine.reflect(
@@ -249,6 +263,13 @@ with st.sidebar:
             st.caption(f"{sync_icon} `{entry.get('timestamp', '')}` [{entry.get('category', '')}]")
             st.write(entry.get("content", ""))
 
+    st.divider()
+    st.markdown("### 🤝 Band.ai Bridge")
+    if band_client.is_configured:
+        st.success("`BAND_API_KEY` configured (`app.band.ai`)")
+    else:
+        st.info("Optional: add `BAND_API_KEY` in `.env` or Tab 5 to connect `app.band.ai` rooms.")
+
 
 # ---------------------------------------------------------------------------
 # Header Banner & Top Status Metrics
@@ -303,14 +324,15 @@ m4.metric(
 st.write("")
 
 # ---------------------------------------------------------------------------
-# Main 4 Tabs
+# Main 5 Tabs
 # ---------------------------------------------------------------------------
-tab1, tab2, tab3, tab4 = st.tabs(
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
         "👤 My Portfolio & Academics",
         "🚀 Hackathons & Courses",
         "🧠 Smart Study & Sleep Planner",
         "📄 Auto-Resume & CV Builder",
+        "🤝 Band.ai Agent Hub",
     ]
 )
 
@@ -1108,3 +1130,162 @@ with tab4:
                 st.write(f"- **[{f['type']}]** {f['text']}")
     else:
         st.info("Choose **Master CV Dump** or **Company-Tailored Resume** above and click Generate.")
+
+
+# ===========================================================================
+# TAB 5: Band.ai Agent Hub (https://app.band.ai)
+# ===========================================================================
+with tab5:
+    st.subheader("🤝 Band.ai Multi-Agent Collaboration Hub")
+    st.caption(
+        "Connect ScholarOS to **Band.ai** (`https://app.band.ai`) rooms using your Agent or User API key (`BAND_API_KEY`). "
+        "Sync room context into Hindsight Memory or broadcast study schedules and hackathon alerts to collaborators."
+    )
+
+    with st.expander("🔑 Band.ai Connection Settings", expanded=not band_client.is_configured):
+        bc1, bc2 = st.columns([2.2, 1])
+        key_input = bc1.text_input(
+            "Band.ai API Key (leave blank to use BAND_API_KEY from .env)",
+            value=st.session_state.band_api_key_override,
+            type="password",
+            placeholder="Paste key from https://app.band.ai/settings/api-keys or /agents",
+        )
+        if bc2.button("🔌 Connect & Test Band.ai", use_container_width=True, type="primary"):
+            st.session_state.band_api_key_override = key_input.strip()
+            test_client = BandAIClient(api_key=st.session_state.band_api_key_override or None)
+            res = test_client.check_connection()
+            st.session_state.band_conn_status = res
+            if res.get("ok"):
+                chats_res = test_client.list_chats()
+                if chats_res.get("ok"):
+                    st.session_state.band_chats = chats_res.get("chats", [])
+                st.toast(f"Connected to Band.ai ({res.get('scope')} API)!", icon="🤝")
+                st.rerun()
+            else:
+                st.error(res.get("error", "Could not connect to Band.ai."))
+
+        conn_status = st.session_state.get("band_conn_status")
+        if conn_status and conn_status.get("ok"):
+            st.success(
+                f"Connected to `{band_client.base_url}` using **{conn_status.get('scope', '').upper()}** API key."
+            )
+        elif band_client.is_configured:
+            st.info(f"`BAND_API_KEY` detected for `{band_client.base_url}`. Click **Connect & Test Band.ai** to verify.")
+        else:
+            st.caption(
+                "Add `BAND_API_KEY=...` in `.env` (or paste above) from `https://app.band.ai/settings/api-keys` or `https://app.band.ai/agents`."
+            )
+
+    b_left, b_right = st.columns([1.15, 1.0], gap="large")
+
+    with b_left:
+        st.markdown("#### 💬 Band.ai Chat Rooms & Memory Sync")
+        rc_btn1, rc_btn2 = st.columns(2)
+        if rc_btn1.button("🔄 Refresh Rooms", use_container_width=True):
+            chats_res = band_client.list_chats()
+            if chats_res.get("ok"):
+                st.session_state.band_chats = chats_res.get("chats", [])
+                st.toast(f"Loaded {len(st.session_state.band_chats)} Band.ai rooms.", icon="💬")
+            else:
+                st.warning(chats_res.get("error", "Could not load rooms."))
+
+        chats_list = st.session_state.get("band_chats", [])
+        room_options = {
+            f"{c.get('name') or c.get('title') or 'Room'} ({c.get('id')})": str(c.get("id"))
+            for c in chats_list
+            if c.get("id")
+        }
+        selected_room_id = ""
+        if room_options:
+            chosen_label = st.selectbox("Select Band.ai Room", list(room_options.keys()))
+            selected_room_id = room_options[chosen_label]
+
+        manual_room_id = st.text_input(
+            "Or enter Chat Room ID directly",
+            value=selected_room_id or band_client.default_chat_id,
+            placeholder="chat_... / UUID",
+        )
+        active_chat_id = manual_room_id.strip()
+
+        if rc_btn2.button("📥 Fetch Messages", use_container_width=True):
+            msg_res = band_client.get_messages(active_chat_id, limit=15)
+            if msg_res.get("ok"):
+                st.session_state.band_messages = msg_res.get("messages", [])
+                st.toast(f"Fetched {len(st.session_state.band_messages)} messages!", icon="📥")
+            else:
+                st.warning(msg_res.get("error", "Could not fetch messages."))
+
+        msgs = st.session_state.get("band_messages", [])
+        if msgs:
+            for m in msgs[-10:]:
+                sender = m.get("sender_name") or m.get("author") or m.get("sender_id") or "Participant"
+                body = m.get("text") or m.get("content") or str(m)
+                st.markdown(
+                    f"<div class='card-box'><strong>{html_lib.escape(str(sender))}</strong><br/>"
+                    f"{html_lib.escape(str(body))}</div>",
+                    unsafe_allow_html=True,
+                )
+            if st.button("🧠 Retain Room Messages into Hindsight Memory", use_container_width=True):
+                summary_lines = [
+                    f"{m.get('sender_name') or m.get('author') or 'Member'}: {m.get('text') or m.get('content') or ''}"
+                    for m in msgs[-6:]
+                ]
+                engine.retain(
+                    f"Band.ai Room ({active_chat_id}) Collaboration Context:\n" + "\n".join(summary_lines),
+                    category="band_ai",
+                )
+                _refresh_sidebar_memory()
+                st.toast("Band.ai room context retained in Hindsight!", icon="🧠")
+                st.rerun()
+        else:
+            st.info("Connect your Band.ai key and click **Refresh Rooms** or enter a Chat Room ID to inspect messages.")
+
+    with b_right:
+        st.markdown("#### 📤 Broadcast ScholarOS Updates to Band.ai")
+        st.caption("Share your live study schedule, urgent deadlines, or portfolio snapshot with teammates & agents.")
+
+        p1, p2 = st.columns(2)
+        if p1.button("📅 Share Study Schedule", use_container_width=True):
+            sched = st.session_state.get("last_study_result") or engine.data.get("last_schedule")
+            if sched and sched.get("markdown"):
+                payload = f"📅 **ScholarOS Sleep-Aware Study Plan ({profile.get('name', 'Student')}):**\n{sched['markdown'][:1500]}"
+                send_res = band_client.send_message(active_chat_id, payload)
+                if send_res.get("ok"):
+                    st.toast("Study schedule shared to Band.ai room!", icon="📅")
+                else:
+                    st.error(send_res.get("error", "Send failed."))
+            else:
+                st.warning("Generate a study schedule in Tab 3 first.")
+
+        if p2.button("🚨 Share Urgent Deadlines", use_container_width=True):
+            readiness_info = engine.compute_readiness_metrics()
+            urgent_names = [h["name"] for h in urgent_hackathons] or [h["name"] for h in active_hackathons[:2]]
+            exam_names = [f"{e['subject']} ({e['due_date']})" for e in upcoming_exams[:2]]
+            alert_msg = (
+                f"🚀 **ScholarOS Readiness Update ({profile.get('name', 'Student')}):**\n"
+                f"- Deadline Pressure: {readiness_info['pressure_score']}/100 | Sleep Target: {readiness_info['sleep_hours']}h\n"
+                f"- Active Hackathons: {', '.join(urgent_names) or 'None'}\n"
+                f"- Next Exams: {', '.join(exam_names) or 'None'}"
+            )
+            send_res = band_client.send_message(active_chat_id, alert_msg)
+            if send_res.get("ok"):
+                st.toast("Deadline alert posted to Band.ai room!", icon="🚨")
+            else:
+                st.error(send_res.get("error", "Send failed."))
+
+        custom_band_msg = st.text_area(
+            "Message to Band.ai Room",
+            placeholder="Ask collaborator agents in the room to review your Hack With Hyderabad 4.0 pitch or study plan...",
+            height=130,
+        )
+        if st.button("📨 Send Message to Band.ai Room", use_container_width=True, type="primary"):
+            send_res = band_client.send_message(active_chat_id, custom_band_msg)
+            if send_res.get("ok"):
+                engine.retain(
+                    f"Sent update to Band.ai room {active_chat_id}: {custom_band_msg[:200]}",
+                    category="band_ai",
+                )
+                _refresh_sidebar_memory()
+                st.toast("Message sent to Band.ai room!", icon="✅")
+            else:
+                st.error(send_res.get("error", "Failed to send message."))
